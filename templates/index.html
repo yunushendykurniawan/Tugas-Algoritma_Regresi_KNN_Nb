@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediksi Iris dan Balance Scale</title>
+  <style>
+    body { font-family:'Segoe UI', sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; background: blue; min-height: 100vh; }
+    label { display: block; margin-top: 12px; }
+    input, select { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; cursor: pointer; }
+    .hasil { margin-top: 20px; padding: 12px; background: #faf6f8; border-radius: 6px; }
+    .grup { display: none; }
+  </style>
+</head>
+<body>
+  <h2>Prediksi Klasifikasi</h2>
+  <form method="post">
+    <label>Dataset
+      <select name="dataset" id="dataset" onchange="tampil()">
+        <option value="iris" {% if dataset == 'iris' %}selected{% endif %}>Iris (jenis bunga)</option>
+        <option value="balance" {% if dataset == 'balance' %}selected{% endif %}>Balance Scale (arah timbangan)</option>
+      </select>
+    </label>
+
+    <div class="grup" id="grup-iris">
+      <label>Sepal length <input type="number" step="any" name="sl"></label>
+      <label>Sepal width <input type="number" step="any" name="sw"></label>
+      <label>Petal length <input type="number" step="any" name="pl"></label>
+      <label>Petal width <input type="number" step="any" name="pw"></label>
+    </div>
+
+    <div class="grup" id="grup-balance">
+      <label>Left weight (1-5) <input type="number" min="1" max="5" step="1" name="lw"></label>
+      <label>Left distance (1-5) <input type="number" min="1" max="5" step="1" name="ld"></label>
+      <label>Right weight (1-5) <input type="number" min="1" max="5" step="1" name="rw"></label>
+      <label>Right distance (1-5) <input type="number" min="1" max="5" step="1" name="rd"></label>
+    </div>
+
+    <button type="submit">Prediksi</button>
+  </form>
+
+  {% if hasil %}
+    <div class="hasil">Hasil: <b>{{ hasil }}</b></div>
+  {% endif %}
+
+  <script>
+    // Tampilkan input sesuai dataset; input yang tersembunyi dinonaktifkan agar tidak ikut "required"
+    function tampil() {
+      const d = document.getElementById('dataset').value;
+      ['iris', 'balance'].forEach(n => {
+        const g = document.getElementById('grup-' + n);
+        const aktif = n === d;
+        g.style.display = aktif ? 'block' : 'none';
+        g.querySelectorAll('input').forEach(i => { i.disabled = !aktif; i.required = aktif; });
+      });
+    }
+    tampil();
+  </script>
+</body>
+</html>
